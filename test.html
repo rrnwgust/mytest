@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I AM DEVIL</title>
+  <style>
+    :root{--bg1:#0b0000;--bg2:#2b0000;--glow:#ff2c2c}
+    html,body{height:100%;margin:0}
+    body{
+      display:flex;align-items:center;justify-content:center;
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(255,44,44,0.06), transparent),
+                  linear-gradient(120deg,var(--bg1),var(--bg2));
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      overflow:hidden;color:white
+    }
+    .wrap{display:grid;place-items:center;gap:1rem;padding:5vmin;text-align:center}
+    h1{
+      margin:0;padding:0.2em 0.6em;font-weight:900;letter-spacing:0.25em;
+      font-size:clamp(48px, 12vw, 220px);text-transform:uppercase;
+      color:var(--glow);background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.08));
+      -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 8px 30px rgba(0,0,0,0.7));
+      text-shadow:0 0 18px rgba(255,44,44,0.35), 0 0 60px rgba(255,44,44,0.12);
+      transform:skewX(-6deg) translateZ(0);
+      transition:transform 400ms ease, text-shadow 400ms ease;
+    }
+    h1.pulse{animation:pulse 1.6s linear infinite}
+    @keyframes pulse{
+      0%{text-shadow:0 0 8px rgba(255,44,44,0.25), 0 0 30px rgba(255,44,44,0.08);transform:skewX(-6deg) scale(1)}
+      50%{text-shadow:0 0 28px rgba(255,44,44,0.45), 0 0 80px rgba(255,44,44,0.18);transform:skewX(-6deg) scale(1.03)}
+      100%{text-shadow:0 0 8px rgba(255,44,44,0.25), 0 0 30px rgba(255,44,44,0.08);transform:skewX(-6deg) scale(1)}
+    }
+    .subtitle{font-size:clamp(12px,1.6vw,18px);opacity:0.6;margin-top:1rem}
+    .glow-orb{position:fixed;right:-10vmin;bottom:-10vmin;width:45vmin;height:45vmin;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(255,44,44,0.25), rgba(255,44,44,0.08), transparent);filter:blur(30px);pointer-events:none}
+
+    /* small-screen tweaks */
+    @media (max-width:520px){
+      body{padding:2vmin}
+      h1{letter-spacing:0.12em}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 id="main">I AM DEVIL</h1>
+    <div class="subtitle">Click or tap the text to toggle a pulse animation. Save this file as <code>i-am-devil.html</code> and open it in any browser.</div>
+  </div>
+  <div class="glow-orb" aria-hidden="true"></div>
+  <script>
+    const h = document.getElementById('main');
+    // Toggle animated pulse when user interacts
+    h.addEventListener('click', ()=> h.classList.toggle('pulse'));
+    // small attention-grabbing entrance
+    requestAnimationFrame(()=> h.style.transform = 'skewX(-6deg) scale(1.03)');
+    setTimeout(()=> h.style.transform = 'skewX(-6deg) scale(1)', 420);
+  </script>
+</body>
+</html>
